@@ -1,6 +1,5 @@
 package me.matsubara.roulette.util.map;
 
-import com.cryptomorin.xseries.reflection.XReflection;
 import lombok.Getter;
 import lombok.Setter;
 import me.matsubara.roulette.RoulettePlugin;
@@ -117,7 +116,6 @@ public final class MapBuilder extends MapRenderer {
 
             // Get color or use default.
             Color color = colorEntry != null ? colorEntry.getValue() : this.color;
-            byte byteColor = MapPalette.matchColor(color);
 
             for (int h = 0; h < font.getHeight(); h++) {
                 for (int w = 0; w < sprite.getWidth(); w++) {
@@ -126,11 +124,7 @@ public final class MapBuilder extends MapRenderer {
                     int targetX = x + w;
                     int targetY = y + h;
 
-                    if (XReflection.supports(19)) {
-                        canvas.setPixelColor(targetX, targetY, color);
-                    } else {
-                        canvas.setPixel(targetX, targetY, byteColor);
-                    }
+                    canvas.setPixelColor(targetX, targetY, color);
                 }
             }
 

@@ -5,7 +5,6 @@ import com.github.retrooper.packetevents.event.SimplePacketListenerAbstract;
 import com.github.retrooper.packetevents.event.simple.PacketPlayReceiveEvent;
 import com.github.retrooper.packetevents.protocol.packettype.PacketType;
 import com.github.retrooper.packetevents.wrapper.play.client.WrapperPlayClientPlayerInput;
-import com.github.retrooper.packetevents.wrapper.play.client.WrapperPlayClientSteerVehicle;
 import lombok.Getter;
 import me.matsubara.roulette.RoulettePlugin;
 import me.matsubara.roulette.file.Config;
@@ -16,7 +15,6 @@ import me.matsubara.roulette.game.data.Bet;
 import me.matsubara.roulette.game.data.PlayerInput;
 import me.matsubara.roulette.gui.BetsGUI;
 import me.matsubara.roulette.gui.ConfirmGUI;
-import me.matsubara.roulette.manager.GameManager;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -48,32 +46,14 @@ public final class SteerVehicle extends SimplePacketListenerAbstract {
 
     @Override
     public void onPacketPlayReceive(@NotNull PacketPlayReceiveEvent event) {
-        PacketType.Play.Client type = event.getPacketType();
-
-        if (type != PacketType.Play.Client.STEER_VEHICLE
-                && (!GameManager.MODERN_APPROACH || type != PacketType.Play.Client.PLAYER_INPUT)) return;
-
+        if (event.getPacketType() != PacketType.Play.Client.PLAYER_INPUT) return;
         if (!(event.getPlayer() instanceof Player player)) return;
 
-        PlayerInput input = createInput(event, type);
-        this.input.put(player.getUniqueId(), input);
-
-        if (GameManager.MODERN_APPROACH) return;
-
-        handle(player, null, input);
+        // The input is handled every tick by GameManager.
+        this.input.put(player.getUniqueId(), createInput(event));
     }
 
-    private @NotNull PlayerInput createInput(@NotNull PacketPlayReceiveEvent event, PacketType.Play.Client type) {
-        if (type == PacketType.Play.Client.STEER_VEHICLE) {
-            WrapperPlayClientSteerVehicle wrapper = new WrapperPlayClientSteerVehicle(event);
-            return new PlayerInput(
-                    wrapper.getSideways(),
-                    wrapper.getForward(),
-                    wrapper.isJump(),
-                    wrapper.isUnmount(),
-                    false);
-        }
-
+    private @NotNull PlayerInput createInput(@NotNull PacketPlayReceiveEvent event) {
         WrapperPlayClientPlayerInput wrapper = new WrapperPlayClientPlayerInput(event);
         return new PlayerInput(
                 wrapper.isLeft() ? 0.98f : wrapper.isRight() ? -0.98f : 0.0f,

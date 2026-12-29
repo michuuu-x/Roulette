@@ -130,13 +130,13 @@ public class DabAnimation extends BukkitRunnable {
         World world = game.getLocation().getWorld();
         if (world == null) return;
 
-        int id = stand.getId();
+        GlowingEntities.EntityIdentifier id = new GlowingEntities.EntityIdentifierEID(stand.getId(), world);
         String team = stand.getUniqueId().toString();
         ChatColor glow = ColorUtils.getClosestChatColor(color);
 
         try {
             for (Player player : world.getPlayers()) {
-                glowing.setGlowing(id, team, player, glow);
+                glowing.setGlowing(id, team, player, glow, (byte) 0);
                 stand.getSettings().setGlow(true);
                 stand.sendMetadata(seeing);
             }

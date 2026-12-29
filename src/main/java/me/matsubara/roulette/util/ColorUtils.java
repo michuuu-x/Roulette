@@ -1,6 +1,5 @@
 package me.matsubara.roulette.util;
 
-import com.cryptomorin.xseries.reflection.XReflection;
 import org.bukkit.ChatColor;
 import org.bukkit.Color;
 import org.jetbrains.annotations.NotNull;
@@ -35,13 +34,6 @@ public class ColorUtils {
         GLOW_COLORS = GLOW_COLOR_URL.keySet().toArray(ChatColor[]::new);
     }
 
-    public static int convertARGBtoRGB(int argb) {
-        int red = (argb >> 16) & BIT_MASK;
-        int green = (argb >> 8) & BIT_MASK;
-        int blue = argb & BIT_MASK;
-        return (red << 16) | (green << 8) | blue;
-    }
-
     public static @NotNull Color convertCountToRGB(int count) {
         int red = (int) (Math.sin(count * 0.01d) * 127 + 128);
         int green = (int) (Math.sin(count * 0.01d + 2) * 127 + 128);
@@ -56,9 +48,7 @@ public class ColorUtils {
         for (ChatColor color : GLOW_COLORS) {
             int rgb = color.asBungee().getColor().getRGB();
 
-            Color to = XReflection.supports(19, 4) ?
-                    Color.fromARGB(rgb) :
-                    Color.fromRGB(ColorUtils.convertARGBtoRGB(rgb));
+            Color to = Color.fromARGB(rgb);
 
             double distance = colorDistance(from, to);
             if (distance < minDistance) {

@@ -87,7 +87,7 @@ sessions:
   # Whether to delete only the losses (which usually take up the most space) and keep the victories.
   keep-victories: true
   # The text that will appear below a session that only contains winning results.
-  only-victories-text: "&aOnly victories!"
+  only-victories-text: "&aSame wygrane!"
 
 # Whether to allow players to swap chairs before the game starts. If false, you can bypass this with 'roulette.swapchair' permission.
 # If false, players will be seated in the first empty chair.
@@ -110,7 +110,7 @@ keep-seat: true
 
 # The format to give a date.
 # Information and examples: https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html
-date-format: "MM-dd-yyyy HH:mm:ss"
+date-format: "dd.MM.yyyy HH:mm:ss"
 
 # If you want to use an abbreviation format when naming money.
 # Useful for prison type servers where money values are much higher.
@@ -119,11 +119,11 @@ date-format: "MM-dd-yyyy HH:mm:ss"
 money-abbreviation-format:
   enabled: false
   translations:
-    K: 1_000
-    M: 1_000_000
-    B: 1_000_000_000
-    T: 1_000_000_000_000
-    Q: 1_000_000_000_000_000
+    tys: 1_000
+    mln: 1_000_000
+    mld: 1_000_000_000
+    bln: 1_000_000_000_000
+    bld: 1_000_000_000_000_000
 
 # Whether to make an animation for any player who wins by betting on a single number (from 0 to 36).
 # If more than one player won on a single number, the head of the player who won the most money will be used.
@@ -144,68 +144,68 @@ dab-animation:
 variable-text:
   # All directions the croupier can look.
   face:
-    north: "North"
-    north-east: "North East"
-    east: "East"
-    south-east: "South East"
-    south: "South"
-    south-west: "South West"
-    west: "West"
-    north-west: "North West"
+    north: "Północ"
+    north-east: "Północny wschód"
+    east: "Wschód"
+    south-east: "Południowy wschód"
+    south: "Południe"
+    south-west: "Południowy zachód"
+    west: "Zachód"
+    north-west: "Północny zachód"
   # The actions that the croupier can perform.
   action:
-    look: "Look"
-    invite: "Invite"
-    look-and-invite: "Look And Invite"
-    none: "None"
+    look: "Patrzenie"
+    invite: "Zapraszanie"
+    look-and-invite: "Patrzenie i zapraszanie"
+    none: "Brak"
   # All variants of parrots.
   parrot-variant:
-    red: "&cRed"
-    blue: "&9Blue"
-    green: "&aGreen"
-    cyan: "&bCyan"
-    gray: "&8Gray"
+    red: "&cCzerwona"
+    blue: "&9Niebieska"
+    green: "&aZielona"
+    cyan: "&bTurkusowa"
+    gray: "&8Szara"
   # The shoulder on which a parrot can sit.
   parrot-shoulder:
-    left: "Left"
-    right: "Right"
+    left: "Lewe"
+    right: "Prawe"
   # The name of the %type% variable depending on the type of the game for the join hologram.
   types:
-    european: "&b(European)"
-    american: "&b(American)"
+    european: "&b(Europejska)"
+    american: "&b(Amerykańska)"
   # The state text using in some variables.
   state:
-    enabled: "&aEnabled"
-    disabled: "&cDisabled"
+    enabled: "&aWłączone"
+    disabled: "&cWyłączone"
   # The types of rules.
   rules:
     # 'Normal' isn't a rule, it's only used to indicate that a bet won without rules.
-    normal: "Normal"
+    normal: "Zwykła"
     partage: "La Partage"
     prison: "En Prison"
-    surrender: "Surrender"
+    surrender: "Poddanie"
   # Glow colors used on bets.
   glow-colors:
-    black: "Black"
-    dark-blue: "Dark Blue"
-    dark-green: "Dark Green"
-    dark-aqua: "Dark Aqua"
-    dark-red: "Dark Red"
-    dark-purple: "Dark Purple"
-    gold: "Gold"
-    gray: "Gray"
-    dark-gray: "Dark Gray"
-    blue: "Blue"
-    green: "Green"
-    aqua: "Aqua"
-    red: "Red"
-    light-purple: "Light Purple"
-    yellow: "Yellow"
-    white: "White"
+    black: "Czarny"
+    dark-blue: "Granatowy"
+    dark-green: "Ciemnozielony"
+    dark-aqua: "Morski"
+    dark-red: "Ciemnoczerwony"
+    dark-purple: "Fioletowy"
+    gold: "Złoty"
+    gray: "Szary"
+    dark-gray: "Ciemnoszary"
+    blue: "Niebieski"
+    green: "Zielony"
+    aqua: "Błękitny"
+    red: "Czerwony"
+    light-purple: "Różowy"
+    yellow: "Żółty"
+    white: "Biały"
   # Text added to the surrender rule item if the table being edited isn't american.
-  only-american: "&c(Only for american)"
+  only-american: "&c(Tylko dla amerykańskiej)"
   # Text added to the croupier settings item when has no name.
-  unnamed-croupier: "&cUnnamed"
+  unnamed-croupier: "&cBez nazwy"
 
 # The material that'll be used as a ball by the croupier.
 croupier-ball: SNOWBALL
@@ -288,46 +288,46 @@ map-image:
       text:
         - "&#8BAC0F%money%"
   item:
-    display-name: "&a&lCongratulations!"
+    display-name: "&a&lGratulacje!"
     lore:
-      - "&7You have won &e%money% &7playing roulette!"
+      - "&7Wygrana w ruletkę: &e%money%&7!"
 
 # The word that must be typed to cancel an input request (account name / NPC name / NPC texture).
-cancel-word: cancel
+cancel-word: anuluj
 
 # Name to display in the hologram of each slot.
 slots:
   # %number% - the number if the slot is single.
   single:
-    zero: "&a&l%number% &a(Green)"
-    red: "&c&l%number% &c(Red)"
-    black: "&0&l%number% &0(Black)"
+    zero: "&a&l%number% &a(Zielone)"
+    red: "&c&l%number% &c(Czerwone)"
+    black: "&0&l%number% &0(Czarne)"
   column:
-    1: "&6&l1st &6(Column)"
-    2: "&6&l2nd &6(Column)"
-    3: "&6&l3rd &6(Column)"
+    1: "&6&l1. &6(Kolumna)"
+    2: "&6&l2. &6(Kolumna)"
+    3: "&6&l3. &6(Kolumna)"
   dozen:
-    1: "&6&l1st &6(Dozen)"
-    2: "&6&l2nd &6(Dozen)"
-    3: "&6&l3rd &6(Dozen)"
+    1: "&6&l1. &6(Tuzin)"
+    2: "&6&l2. &6(Tuzin)"
+    3: "&6&l3. &6(Tuzin)"
   other:
-    low: "&6&l1-18 &6(Low)"
-    high: "&6&l19-36 &6(High)"
-    even: "&6&l2, 4... &6(Even)"
-    odd: "&6&l1, 3... &6(Odd)"
-    red: "&c&lRed"
-    black: "&0&lBlack"
+    low: "&6&l1-18 &6(Niskie)"
+    high: "&6&l19-36 &6(Wysokie)"
+    even: "&6&l2, 4... &6(Parzyste)"
+    odd: "&6&l1, 3... &6(Nieparzyste)"
+    red: "&c&lCzerwone"
+    black: "&0&lCzarne"
 
 # The action confirmation menu.
 confirmation-menu:
-  title: "Are you sure?"
+  title: "Czy na pewno?"
   items:
     confirm:
       material: LIME_STAINED_GLASS_PANE
-      display-name: "&aConfirm"
+      display-name: "&aPotwierdź"
     cancel:
       material: RED_STAINED_GLASS_PANE
-      display-name: "&cCancel"
+      display-name: "&cAnuluj"
 
 # The hologram of the game.
 # %name% - the name of the game.
@@ -338,7 +338,7 @@ confirmation-menu:
 # %max-amount% - maximum amount of money that can be bet.
 join-hologram:
   - "%type% &e%name% (%playing%/%max%)"
-  - "&u&lRIGHT CLICK TO PLAY!"
+  - "&u&lKLIKNIJ PRAWYM, ABY ZAGRAĆ!"
   - "&a%min-amount% - %max-amount%"
 
 # The line that'll appear on the spinning hologram.
@@ -346,8 +346,8 @@ spin-holograms:
   # If true, all nearby players will be able to see the hologram.
   # If false, only in-game players (players inside the roulette) will be able to see the hologram.
   global: true
-  spinning: "&6Spinning..."
-  winning-number: "&6Winning number:"
+  spinning: "&6Kręci się..."
+  winning-number: "&6Zwycięski numer:"
 
 # The hologram that'll appear above the player's chip.
 # %player% - the name of the player.
@@ -356,298 +356,298 @@ spin-holograms:
 # %win-money% - the money that the player can win.
 select-hologram:
   - "&b%player%"
-  - "&eBet: %bet%"
+  - "&eZakład: %bet%"
   - "&a%money% ➡ %win-money%"
 
 # This item replaces the shop chip clicked without having enough money.
 not-enough-money:
   material: BARRIER
-  display-name: "&c¡NOT ENOUGH MONEY!"
+  display-name: "&cZA MAŁO PIENIĘDZY!"
   lore: []
 
 # In this menu, you can configure a roulette table.
 game-menu:
   # %name% - the name of the game.
-  title: "Editing: %name%"
+  title: "Edycja: %name%"
   items:
     # %player% - the name of the player.
     account:
-      display-name: "&aCurrent account: &e%player%"
+      display-name: "&aObecne konto: &e%player%"
       lore:
-        - "&7All the money that players lose in this game"
-        - "&7will be sent to the account of the selected player."
+        - "&7Wszystkie pieniądze przegrane w tej grze"
+        - "&7trafią na konto wybranego gracza."
         - "&7"
-        - "&6Click to change."
-        - "&6Right click to delete."
+        - "&6Kliknij, aby zmienić."
+        - "&6Kliknij prawym, aby usunąć."
     no-account:
       material: BARRIER
-      display-name: "&cNo player account"
+      display-name: "&cBrak konta gracza"
       lore:
-        - "&7All the money that players lose in this game"
-        - "&7will be sent to the account of the selected player."
+        - "&7Wszystkie pieniądze przegrane w tej grze"
+        - "&7trafią na konto wybranego gracza."
         - "&7"
-        - "&6Click to change."
-        - "&6Right click to delete."
+        - "&6Kliknij, aby zmienić."
+        - "&6Kliknij prawym, aby usunąć."
     min-amount:
       material: MINECART
-      display-name: "&aMinimum amount"
+      display-name: "&aMinimalna liczba graczy"
       lore:
-        - "&7The minimum number of players"
-        - "&7required to start a game."
+        - "&7Minimalna liczba graczy"
+        - "&7potrzebna do rozpoczęcia gry."
         - "&7"
-        - "&6Left click to reduce."
-        - "&6Right click to increase."
+        - "&6Lewy klik: zmniejsz."
+        - "&6Prawy klik: zwiększ."
     max-amount:
       material: CHEST_MINECART
-      display-name: "&aMaximum amount"
+      display-name: "&aMaksymalna liczba graczy"
       lore:
-        - "&7The maximum number of players"
-        - "&7this game can have."
+        - "&7Maksymalna liczba graczy,"
+        - "&7jaką może mieć ta gra."
         - "&7"
-        - "&6Left click to reduce."
-        - "&6Right click to increase."
+        - "&6Lewy klik: zmniejsz."
+        - "&6Prawy klik: zwiększ."
     # %seconds% - the time before a new game starts.
     start-time:
       material: CLOCK
-      display-name: "&aStart time: &e%seconds% seconds"
+      display-name: "&aCzas startu: &e%seconds% s"
       lore:
-        - "&7When the minimum number of players"
-        - "&7required is reached, the game will start"
-        - "&7at the time that has been set."
+        - "&7Po zebraniu minimalnej liczby"
+        - "&7graczy gra rozpocznie się"
+        - "&7po ustawionym czasie."
         - "&7"
-        - "&6Left click to reduce 5 seconds."
-        - "&6Right click to increase 5 seconds."
+        - "&6Lewy klik: skróć o 5 s."
+        - "&6Prawy klik: wydłuż o 5 s."
     la-partage:
       display-name: "&aLa Partage"
       lore:
-        - "&7Once a single zero is spun, the"
-        - "&7even-money bet will immediately be"
-        - "&7divided by two."
+        - "&7Gdy wypadnie pojedyncze zero,"
+        - "&7zakład o równej szansie zostaje"
+        - "&7od razu podzielony na pół."
         - "&7"
-        - "&7This way 50% of the bet will be"
-        - "&7recovered to the player, while the"
-        - "&7other 50% will be surrendered"
-        - "&7to the house."
+        - "&7Dzięki temu 50% zakładu wraca"
+        - "&7do gracza, a pozostałe"
+        - "&750% przechodzi"
+        - "&7na rzecz kasyna."
         - "&7"
-        - "&6Click to enable/disable."
+        - "&6Kliknij, aby włączyć/wyłączyć."
     en-prison:
       display-name: "&aEn Prison"
       lore:
-        - "&7Gives players an opportunity to"
-        - "&7recover their even-money stakes"
-        - "&7after the zero is spun."
+        - "&7Daje graczom szansę na"
+        - "&7odzyskanie stawki o równej szansie"
+        - "&7po wypadnięciu zera."
         - "&7"
-        - "&7The stake remains on the losing"
-        - "&7even-money bet for the next spin"
-        - "&7and if the player wins the second"
-        - "&7time around, they get their original"
-        - "&7stake back."
+        - "&7Stawka zostaje na przegranym"
+        - "&7zakładzie na następną rundę,"
+        - "&7a w razie wygranej za"
+        - "&7drugim razem gracz odzyskuje"
+        - "&7swoją pierwotną stawkę."
         - "&7"
-        - "&6Click to enable/disable."
+        - "&6Kliknij, aby włączyć/wyłączyć."
     surrender:
-      display-name: "&aSurrender"
+      display-name: "&aPoddanie"
       lore:
-        - "&7It's basically the same as La Partage"
-        - "&7as it is enforced whenever 0 or 00 win,"
-        - "&7in which case the player “surrenders”"
-        - "&7half of their original stake and"
-        - "&7retains the rest."
+        - "&7Działa w zasadzie jak La Partage"
+        - "&7i obowiązuje, gdy wypadnie 0 lub 00."
+        - "&7Wtedy gracz „poddaje”"
+        - "&7połowę swojej stawki,"
+        - "&7a resztę zachowuje."
         - "&7"
-        - "&6Click to enable/disable."
+        - "&6Kliknij, aby włączyć/wyłączyć."
     croupier-settings:
-      display-name: "&cCroupier"
+      display-name: "&cKrupier"
       lore:
-        - "&7Here you can customize the NPC."
+        - "&7Tutaj dostosujesz NPC."
     # %state% - the state of the bet-all option.
     bet-all:
       url: "e36e94f6c34a35465fce4a90f2e25976389eb9709a12273574ff70fd4daa6852"
       material: PLAYER_HEAD
-      display-name: "&eBet all: %state%"
+      display-name: "&ePostaw wszystko: %state%"
       lore:
-        - "&7Allows players to bet all their money."
-        - "&6Click to enable/disable."
+        - "&7Pozwala postawić wszystkie pieniądze."
+        - "&6Kliknij, aby włączyć/wyłączyć."
     table-settings:
       url: 4618992e18cd67b026659e50b130b3b251789e0b91bd16be4b7e59697a68d7a
       material: PLAYER_HEAD
-      display-name: "&aTable"
+      display-name: "&aStół"
       lore:
-        - "&7Click to edit the table."
+        - "&7Kliknij, aby edytować stół."
     game-chip:
-      display-name: "&aChips"
+      display-name: "&aŻetony"
       lore:
-        - "&7Here you can choose which chips"
-        - "&7can be used in this game."
+        - "&7Tutaj wybierzesz, których żetonów"
+        - "&7można używać w tej grze."
 
 # In this menu, you can customize the croupier.
 croupier-menu:
   # %croupier-name% - the name of the croupier.
-  title: "Croupier: %croupier-name%"
+  title: "Krupier: %croupier-name%"
   items:
     # %croupier-name% - the name of the croupier.
     croupier-name:
       material: NAME_TAG
-      display-name: "&aCroupier: &e%croupier-name%"
+      display-name: "&aKrupier: &e%croupier-name%"
       lore:
-        - "&7Here you can change the name."
+        - "&7Tutaj zmienisz nazwę."
         - "&7"
-        - "&6Left click to change the name."
-        - "&6Right click to reset the name."
+        - "&6Lewy klik: zmień nazwę."
+        - "&6Prawy klik: przywróć nazwę."
     croupier-texture:
       material: PLAYER_HEAD
       display-name: "&aSkin"
       lore:
-        - "&7Here you can change the texture."
+        - "&7Tutaj zmienisz teksturę."
         - "&7"
-        - "&6Left click to change the texture."
-        - "&6Right click to reset the texture."
+        - "&6Lewy klik: zmień teksturę."
+        - "&6Prawy klik: przywróć teksturę."
     croupier-action:
       material: ENDER_EYE
-      display-name: "&eAction: &a%state%"
+      display-name: "&eAkcja: &a%state%"
       lore:
-        - "&7Changes the action of the croupier."
-        - "&7The croupier can look at nearby players and"
-        - "&7invite them to play a game of roulette."
+        - "&7Zmienia zachowanie krupiera."
+        - "&7Krupier może patrzeć na pobliskich graczy"
+        - "&7i zapraszać ich do gry w ruletkę."
         - "&7"
         - "&eFOV: %fov%"
-        - "&7If FOV is enabled, the croupier will only"
-        - "&7look at and invite nearby players who are"
-        - "&7within his field of view"
+        - "&7Gdy FOV jest włączone, krupier patrzy"
+        - "&7i zaprasza tylko pobliskich graczy"
+        - "&7znajdujących się w jego polu widzenia."
         - "&7"
-        - "&6Click to change the action."
-        - "&6Middle click to toggle FOV."
+        - "&6Kliknij, aby zmienić akcję."
+        - "&6Środkowy klik: przełącz FOV."
     croupier-rotation:
       material: PLAYER_HEAD
-      display-name: "&aRotation: &e%rotation%"
+      display-name: "&aObrót: &e%rotation%"
       lore:
-        - "&7Changes the direction the croupier is facing."
-        - "&7When it's time to spin the roulette, the croupier"
-        - "&7will face the wheel."
+        - "&7Zmienia kierunek, w który patrzy krupier."
+        - "&7Gdy przychodzi czas zakręcić kołem,"
+        - "&7krupier odwraca się w jego stronę."
     croupier-distance:
       material: COMPASS
-      display-name: "&aDistance: &e%distance%"
+      display-name: "&aDystans: &e%distance%"
       lore:
-        - "&7Changes the distance at which the croupier"
-        - "&7looks and invites nearby players."
+        - "&7Zmienia odległość, z której krupier"
+        - "&7patrzy na graczy i ich zaprasza."
         - "&7"
-        - "&6Left click to reduce 5 blocks."
-        - "&6Right click to increase 5 blocks."
+        - "&6Lewy klik: zmniejsz o 5 bloków."
+        - "&6Prawy klik: zwiększ o 5 bloków."
     # %state% - the state of the parrot option.
     parrot:
       material: FEATHER
-      display-name: "&eParrot: %state%"
+      display-name: "&ePapuga: %state%"
       lore:
-        - "&7Toggle parrot visibility."
+        - "&7Pokazuje lub ukrywa papugę."
         - "&7"
-        - "&6Click to enable/disable."
+        - "&6Kliknij, aby włączyć/wyłączyć."
     # %state% - the state of the parrot sound.
     parrot-sounds:
       material: BELL
-      display-name: "&eParrot sounds: %state%"
+      display-name: "&eDźwięki papugi: %state%"
       lore:
-        - "&7Toggle parrot sounds."
+        - "&7Włącza lub wyłącza dźwięki papugi."
         - "&7"
-        - "&6Click to enable/disable."
+        - "&6Kliknij, aby włączyć/wyłączyć."
     # %variant% - parrot variant.
     parrot-variant:
-      display-name: "&eParrot variant: %variant%"
+      display-name: "&eWariant papugi: %variant%"
       lore:
-        - "&7Change parrot variant."
+        - "&7Zmienia wariant papugi."
         - "&7"
-        - "&6Click to change."
+        - "&6Kliknij, aby zmienić."
     # %shoulder% - parrot shoulder.
     parrot-shoulder:
-      display-name: "&eParrot shoulder: &a%shoulder%"
+      display-name: "&eRamię papugi: &a%shoulder%"
       lore:
-        - "&7Alternate parrot shoulder."
+        - "&7Zmienia ramię, na którym siedzi papuga."
         - "&7"
-        - "&6Click to alternate."
+        - "&6Kliknij, aby przełączyć."
 
 # In this menu, players can buy chips to place a bet.
 # You can't change the material of @chip, as this will use a head with the chip skin, defined in @chips.yml.
 chip-menu:
   # %page% - the current page.
   # %max% - the number of pages.
-  title: "Chips (%page%/%max%)"
+  title: "Żetony (%page%/%max%)"
   items:
     # %money% - the price of the chip.
     chip:
       display-name: "&a%money%"
       lore:
-        - "&7Click to buy one chip."
+        - "&7Kliknij, aby kupić jeden żeton."
     previous:
       url: "bd69e06e5dadfd84e5f3d1c21063f2553b2fa945ee1d4d7152fdc5425bc12a9"
       material: PLAYER_HEAD
-      display-name: "&6Previous"
+      display-name: "&6Poprzednia"
       lore:
-        - "&7Click to go to the previous page."
+        - "&7Kliknij, aby przejść na poprzednią stronę."
     next:
       url: "19bf3292e126a105b54eba713aa1b152d541a1d8938829c56364d178ed22bf"
       material: PLAYER_HEAD
-      display-name: "&6Next"
+      display-name: "&6Następna"
       lore:
-        - "&7Click to go to the next page."
+        - "&7Kliknij, aby przejść na następną stronę."
     # %money% - the player's amount of money.
     money:
       url: "6e7e3e8ab060e64d0256b3688e62d433eab341a157f2a733ed43450fee4e7264"
       material: PLAYER_HEAD
-      display-name: "&6Your wallet: &e%money%"
+      display-name: "&6Twój portfel: &e%money%"
       lore: []
     bet-all:
       url: "e36e94f6c34a35465fce4a90f2e25976389eb9709a12273574ff70fd4daa6852"
       material: PLAYER_HEAD
-      display-name: "&aBet all"
+      display-name: "&aPostaw wszystko"
       lore:
-        - "&7Bet all your money on this game."
-        - "&c(you'll have to confirm)"
+        - "&7Postaw wszystkie pieniądze w tej grze."
+        - "&c(wymaga potwierdzenia)"
     exit:
       material: BARRIER
-      display-name: "&cExit"
+      display-name: "&cWyjdź"
       lore:
-        - "&7Click to exit the game."
+        - "&7Kliknij, aby wyjść z gry."
 
 # In this menu, you can choose which chips can be purchased at a roulette table.
 # You can't change the material of @chip, as this will use a head with the chip skin, defined in @chips.yml.
 game-chip-menu:
   # %page% - the current page.
   # %max% - the number of pages.
-  title: "Chips (%page%/%max%)"
+  title: "Żetony (%page%/%max%)"
   items:
     enabled:
       material: LIME_DYE
-      display-name: "&aEnabled"
+      display-name: "&aWłączone"
     disabled:
       material: GRAY_DYE
-      display-name: "&cDisabled"
+      display-name: "&cWyłączone"
     # %money% - the price of the chip.
     chip:
       display-name: "&a%money%"
       lore:
-        - "&7Click to toggle this chip."
+        - "&7Kliknij, aby włączyć/wyłączyć żeton."
     previous:
       url: bd69e06e5dadfd84e5f3d1c21063f2553b2fa945ee1d4d7152fdc5425bc12a9
       material: PLAYER_HEAD
-      display-name: "&aPrevious"
+      display-name: "&aPoprzednia"
       lore:
-        - "&7Click to go to the previous page."
+        - "&7Kliknij, aby przejść na poprzednią stronę."
     next:
       url: 19bf3292e126a105b54eba713aa1b152d541a1d8938829c56364d178ed22bf
       material: PLAYER_HEAD
-      display-name: "&aNext"
+      display-name: "&aNastępna"
       lore:
-        - "&7Click to go to the next page."
+        - "&7Kliknij, aby przejść na następną stronę."
     max-bets:
       url: 8a084d0a1c6fc2163de30d8b148ab4d363220d5c972d5f88eb8dc86176ccdb3e
       material: PLAYER_HEAD
-      display-name: "&aMaximum bets: &e%max-bets%"
+      display-name: "&aLimit zakładów: &e%max-bets%"
       lore:
-        - "&7Click to change the betting limit."
+        - "&7Kliknij, aby zmienić limit zakładów."
 
 # In this menu, you can manage your bets.
 # You can't change the material of @bet, as this will use a head with the chip skin, defined in @chips.yml.
 bets-menu:
   # %page% - the current page.
   # %max% - the number of pages.
-  title: "Bets (%page%/%max%)"
+  title: "Zakłady (%page%/%max%)"
   items:
     # %bet% - the bet number.
     # %slot% - the bet slot.
@@ -657,59 +657,59 @@ bets-menu:
     bet:
       display-name: "&b#%bet%: %slot%"
       lore:
-        - "&7This bet is yours."
+        - "&7To twój zakład."
         - "&7"
-        - "&ePrice: &a%money% ➡ %win-money%"
-        - "&eChance: &b%chance%"
-        - "&eMultiplier: &d&lx%multiplier%"
+        - "&eStawka: &a%money% ➡ %win-money%"
+        - "&eSzansa: &b%chance%"
+        - "&eMnożnik: &d&lx%multiplier%"
         - "&7"
-        - "&6Click to select."
-        - "&cRight click to delete."
+        - "&6Kliknij, aby wybrać."
+        - "&cKliknij prawym, aby usunąć."
     # %color% - glow color.
     glow-color:
-      display-name: "&aGlow color: %color%"
+      display-name: "&aKolor poświaty: %color%"
       lore:
-        - "&7Click to change the glow color."
+        - "&7Kliknij, aby zmienić kolor poświaty."
     new-bet:
       url: "3edd20be93520949e6ce789dc4f43efaeb28c717ee6bfcbbe02780142f716"
       material: PLAYER_HEAD
-      display-name: "&bNew bet"
+      display-name: "&bNowy zakład"
       lore:
-        - "&7Add a new bet."
+        - "&7Dodaj nowy zakład."
     # %money% - the player's amount of money.
     money:
       url: "6e7e3e8ab060e64d0256b3688e62d433eab341a157f2a733ed43450fee4e7264"
       material: PLAYER_HEAD
-      display-name: "&6Your wallet: &e%money%"
+      display-name: "&6Twój portfel: &e%money%"
       lore: []
     previous:
       url: "bd69e06e5dadfd84e5f3d1c21063f2553b2fa945ee1d4d7152fdc5425bc12a9"
       material: PLAYER_HEAD
-      display-name: "&6Previous"
+      display-name: "&6Poprzednia"
       lore:
-        - "&7Click to go to the previous page."
+        - "&7Kliknij, aby przejść na poprzednią stronę."
     next:
       url: "19bf3292e126a105b54eba713aa1b152d541a1d8938829c56364d178ed22bf"
       material: PLAYER_HEAD
-      display-name: "&6Next"
+      display-name: "&6Następna"
       lore:
-        - "&7Click to go to the next page."
+        - "&7Kliknij, aby przejść na następną stronę."
     done:
       url: "4312ca4632def5ffaf2eb0d9d7cc7b55a50c4e3920d90372aab140781f5dfbc4"
       material: PLAYER_HEAD
-      display-name: "&aI'm done!"
+      display-name: "&aGotowe!"
       lore:
-        - "&7Once you are done with your bets,"
-        - "&7click here to make your call and"
-        - "&7speed up the start time."
+        - "&7Gdy skończysz obstawiać,"
+        - "&7kliknij tutaj, aby to ogłosić"
+        - "&7i przyspieszyć start."
         - "&7"
-        - "&6Click to make your call."
+        - "&6Kliknij, aby potwierdzić."
 
 # In this menu, you can manage all roulette sessions.
 sessions-menu:
   # %page% - the current page.
   # %max% - the number of pages.
-  title: "Sessions (%page%/%max%)"
+  title: "Sesje (%page%/%max%)"
   items:
     # %date% - the date of the session.
     # %slot% - the winning slot.
@@ -718,24 +718,24 @@ sessions-menu:
       material: PLAYER_HEAD
       display-name: "&a%name%"
       lore:
-        - "&7Contains data about a roulette session."
+        - "&7Zawiera dane o sesji ruletki."
         - "&7"
-        - "&eDate: &a%date%"
-        - "&eWinning slot: %slot%"
+        - "&eData: &a%date%"
+        - "&eZwycięskie pole: %slot%"
         - "&7"
-        - "&6Click to see the results of the session."
+        - "&6Kliknij, aby zobaczyć wyniki sesji."
     previous:
       url: "bd69e06e5dadfd84e5f3d1c21063f2553b2fa945ee1d4d7152fdc5425bc12a9"
       material: PLAYER_HEAD
-      display-name: "&6Previous"
+      display-name: "&6Poprzednia"
       lore:
-        - "&7Click to go to the previous page."
+        - "&7Kliknij, aby przejść na poprzednią stronę."
     next:
       url: "19bf3292e126a105b54eba713aa1b152d541a1d8938829c56364d178ed22bf"
       material: PLAYER_HEAD
-      display-name: "&6Next"
+      display-name: "&6Następna"
       lore:
-        - "&7Click to go to the next page."
+        - "&7Kliknij, aby przejść na następną stronę."
 
 # In this menu, you can return the money to the players.
 # You can't change the material of @victory-result or @defeat-result,
@@ -743,7 +743,7 @@ sessions-menu:
 session-result-menu:
   # %page% - the current page.
   # %max% - the number of pages.
-  title: "Results (%page%/%max%)"
+  title: "Wyniki (%page%/%max%)"
   items:
     # %player-name% - the name of the victorious player.
     # %slot% - the bet slot.
@@ -753,57 +753,57 @@ session-result-menu:
     victory-result:
       display-name: "&a%player-name%"
       lore:
-        - "&7Bet made by this player."
+        - "&7Zakład tego gracza."
         - "&7"
-        - "&eSlot: %slot%"
-        - "&eResult: &aVictory (%rule%)"
-        - "&eMoney: &a%money% ➡ %win-money%"
+        - "&ePole: %slot%"
+        - "&eWynik: &aWygrana (%rule%)"
+        - "&eKwota: &a%money% ➡ %win-money%"
         - "&7"
-        - "&6Click to revert transaction."
-        - "&cRight click to remove result."
+        - "&6Kliknij, aby cofnąć transakcję."
+        - "&cKliknij prawym, aby usunąć wynik."
     # %player-name% - the name of the losing player.
     # %slot% - the bet slot.
     # %money% - the money involved.
     defeat-result:
       display-name: "&c%player-name%"
       lore:
-        - "&7Bet made by this player."
+        - "&7Zakład tego gracza."
         - "&7"
-        - "&eSlot: %slot%"
-        - "&eResult: &cDefeat"
-        - "&eMoney: &a%money%"
+        - "&ePole: %slot%"
+        - "&eWynik: &cPrzegrana"
+        - "&eKwota: &a%money%"
         - "&7"
-        - "&6Click to revert transaction."
-        - "&cRight click to remove result."
+        - "&6Kliknij, aby cofnąć transakcję."
+        - "&cKliknij prawym, aby usunąć wynik."
     previous:
       url: "bd69e06e5dadfd84e5f3d1c21063f2553b2fa945ee1d4d7152fdc5425bc12a9"
       material: PLAYER_HEAD
-      display-name: "&6Previous"
+      display-name: "&6Poprzednia"
       lore:
-        - "&7Click to go to the previous page."
+        - "&7Kliknij, aby przejść na poprzednią stronę."
     next:
       url: "19bf3292e126a105b54eba713aa1b152d541a1d8938829c56364d178ed22bf"
       material: PLAYER_HEAD
-      display-name: "&6Next"
+      display-name: "&6Następna"
       lore:
-        - "&7Click to go to the next page."
+        - "&7Kliknij, aby przejść na następną stronę."
 
 # In this menu, you can customize the design of the roulette table.
 table-menu:
-  title: "Table Settings"
+  title: "Ustawienia stołu"
   items:
     texture:
-      display-name: "&aTable texture"
+      display-name: "&aTekstura stołu"
       lore:
-        - "&7Click to change the table texture."
+        - "&7Kliknij, aby zmienić teksturę stołu."
     chair:
-      display-name: "&bChair"
+      display-name: "&bKrzesło"
       lore:
-        - "&7Click to change the color of the chairs."
+        - "&7Kliknij, aby zmienić kolor krzeseł."
     # %decoration% - the number of the decoration.
     decoration:
       url: "b0458d58c030cfabd8b19e4944bbe2860f6617a77ec6c9488593e2a473db6758"
       material: PLAYER_HEAD
-      display-name: "&eDecoration &a#%decoration%"
+      display-name: "&eDekoracja &a#%decoration%"
       lore:
-        - "&7Click to change the decoration."
+        - "&7Kliknij, aby zmienić dekorację."

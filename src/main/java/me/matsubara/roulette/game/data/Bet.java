@@ -1,7 +1,7 @@
 package me.matsubara.roulette.game.data;
 
 import com.cryptomorin.xseries.XSound;
-import com.cryptomorin.xseries.reflection.minecraft.NMSExtras;
+import com.github.retrooper.packetevents.PacketEvents;
 import fr.skytasul.glowingentities.GlowingEntities;
 import lombok.Getter;
 import lombok.Setter;
@@ -14,6 +14,7 @@ import me.matsubara.roulette.model.stand.ModelLocation;
 import me.matsubara.roulette.model.stand.PacketStand;
 import me.matsubara.roulette.model.stand.StandSettings;
 import me.matsubara.roulette.model.stand.data.ItemSlot;
+import me.matsubara.roulette.npc.modifier.AnimationModifier;
 import me.matsubara.roulette.util.PluginUtils;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.tuple.Pair;
@@ -225,7 +226,9 @@ public final class Bet {
         }
 
         // Play swing hand animation and update glow.
-        NMSExtras.animation(to, owner, NMSExtras.Animation.SWING_MAIN_ARM);
+        for (Player player : to) {
+            PacketEvents.getAPI().getPlayerManager().sendPacket(player, AnimationModifier.createSwingPacket(owner.getEntityId()));
+        }
         updateStandGlow(owner);
     }
 
@@ -235,10 +238,11 @@ public final class Bet {
 
         try {
             glowing.setGlowing(
-                    stand.getId(),
+                    new GlowingEntities.EntityIdentifierEID(stand.getId(), stand.getWorld()),
                     stand.getUniqueId().toString(),
                     player,
-                    game.getGlowColor(player));
+                    game.getGlowColor(player),
+                    (byte) 0);
 
             // After sending the metadata to the player, we have to disable the glow in the settings.
             StandSettings settings = stand.getSettings();
@@ -255,7 +259,7 @@ public final class Bet {
         if (glowing == null || !hasStand()) return;
 
         try {
-            glowing.unsetGlowing(stand.getId(), player);
+            glowing.unsetGlowing(new GlowingEntities.EntityIdentifierEID(stand.getId(), stand.getWorld()), player);
             stand.getSettings().setGlow(false);
             stand.sendMetadata(player);
         } catch (ReflectiveOperationException exception) {

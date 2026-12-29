@@ -1,7 +1,7 @@
 name: Roulette
 version: '${project.version}'
 main: me.matsubara.roulette.RoulettePlugin
-api-version: 1.17
+api-version: '1.21.11'
 author: Matsubara
 description: '${project.description}'
 depend:
@@ -26,5 +26,5 @@ libraries:
 
 commands:
   roulette:
-    description: main command.
+    description: Główna komenda ruletki.
     usage: /<command>

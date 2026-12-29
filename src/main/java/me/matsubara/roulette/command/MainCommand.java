@@ -36,17 +36,17 @@ public final class MainCommand implements CommandExecutor, TabCompleter {
     private final RoulettePlugin plugin;
 
     private static final List<String> COMMAND_ARGS = List.of("create", "delete", "reload", "sessions", "map", "force");
-    private static final List<String> TABLE_NAME_ARG = List.of("<name>");
+    private static final List<String> TABLE_NAME_ARG = List.of("<nazwa>");
     private static final List<String> TYPES = List.of("american", "european");
     private static final List<String> HELP = Stream.of(
                     "&8&m--------------------------------------------------",
-                    "&6&lRoulette &f&oCommands &c<required> | [optional]",
-                    "&e/roulette create <name> <type> &f- &7Create a new game.",
-                    "&e/roulette delete <name> &f- &7Delete a game.",
-                    "&e/roulette sessions &f- &7Open the sessions menu.",
-                    "&e/roulette reload &f- &7Reload configuration files.",
-                    "&e/roulette map &f- &7Gives a win voucher.",
-                    "&e/roulette force <slot> &f- &7Force the winning slot.",
+                    "&6&lRoulette &f&oKomendy &c<wymagane> | [opcjonalne]",
+                    "&e/roulette create <nazwa> <typ> &f- &7Tworzy nową grę.",
+                    "&e/roulette delete <nazwa> &f- &7Usuwa grę.",
+                    "&e/roulette sessions &f- &7Otwiera menu sesji.",
+                    "&e/roulette reload &f- &7Przeładowuje pliki konfiguracyjne.",
+                    "&e/roulette map &f- &7Daje voucher wygranej.",
+                    "&e/roulette force <pole> &f- &7Wymusza zwycięskie pole.",
                     "&8&m--------------------------------------------------")
             .map(PluginUtils::translate)
             .toList();

@@ -1,7 +1,6 @@
 package me.matsubara.roulette.listener.npc;
 
 import com.github.retrooper.packetevents.protocol.player.EquipmentSlot;
-import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEntityAnimation;
 import me.matsubara.roulette.game.Game;
 import me.matsubara.roulette.game.GameState;
 import me.matsubara.roulette.npc.NPC;
@@ -29,7 +28,7 @@ public class NPCSpawn implements SpawnCustomizer {
         }
 
         // Swing the main hand to rotate the body with the head rotation.
-        npc.animation().queue(WrapperPlayServerEntityAnimation.EntityAnimationType.SWING_MAIN_ARM).send(player);
+        npc.animation().queueSwing().send(player);
 
         MetadataModifier metadata = npc.metadata();
 

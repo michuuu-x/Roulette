@@ -351,9 +351,9 @@ parts:
         url: 5aac6a06d223aa6e96acfdf1a8898b0fcbca0dcce04e8b621aadcb7b32dd3d2e
   SIDE_1:
     offset:
-      x: -2.076
-      y: -0.7
-      z: 0.952
+      x: -2.073
+      y: -0.703
+      z: 0.949
       yaw: 0.0
       pitch: 0.0
     settings:
@@ -456,9 +456,9 @@ parts:
         z: 0.0
   SIDE_8:
     offset:
-      x: 2.075
-      y: -0.7
-      z: 0.952
+      x: 2.072
+      y: -0.703
+      z: 0.949
       yaw: 0.0
       pitch: 0.0
     settings:
@@ -486,8 +486,8 @@ parts:
         z: 0.0
   SIDE_10:
     offset:
-      x: 2.138
-      y: -0.7
+      x: 2.135
+      y: -0.703
       z: 0.3604
       yaw: 270.0
       pitch: 0.0
@@ -532,8 +532,8 @@ parts:
   SIDE_13:
     offset:
       x: 1.985
-      y: -0.7
-      z: -0.952
+      y: -0.703
+      z: -0.949
       yaw: 180.0
       pitch: 0.0
     settings:
@@ -652,8 +652,8 @@ parts:
   SIDE_21:
     offset:
       x: -3.016
-      y: -0.7
-      z: -0.952
+      y: -0.703
+      z: -0.949
       yaw: 180.0
       pitch: 0.0
     settings:
@@ -696,9 +696,9 @@ parts:
         z: 0.0
   SIDE_24:
     offset:
-      x: -3.3246
-      y: -0.7
-      z: 0.2965
+      x: -3.3216
+      y: -0.703
+      z: 0.2935
       yaw: 90.0
       pitch: 0.0
     settings:
@@ -727,8 +727,8 @@ parts:
   SIDE_26:
     offset:
       x: -2.701
-      y: -0.7
-      z: 0.359
+      y: -0.703
+      z: 0.356
       yaw: 0.0
       pitch: 0.0
     settings:

@@ -1,6 +1,5 @@
 package me.matsubara.roulette.util;
 
-import com.cryptomorin.xseries.reflection.XReflection;
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 import org.bukkit.*;
@@ -18,8 +17,6 @@ import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.potion.PotionType;
 import org.jetbrains.annotations.NotNull;
 
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.*;
@@ -29,16 +26,6 @@ import java.util.function.UnaryOperator;
 public final class ItemBuilder {
 
     private final ItemStack item;
-
-    private static final MethodHandle SET_BASE_POTION_TYPE = XReflection.supports(20, 6) ?
-            Reflection.getMethod(PotionMeta.class, "setBasePotionType", PotionType.class) :
-            null;
-
-    private static final MethodHandle SET_MAX_STACK_SIZE = Reflection.getMethod(ItemMeta.class,
-            "setMaxStackSize",
-            MethodType.methodType(void.class, Integer.class),
-            false,
-            false);
 
     public ItemBuilder(@NotNull ItemStack item) {
         this.item = item.clone();
@@ -76,18 +63,12 @@ public final class ItemBuilder {
     }
 
     private void changeMaxStackSize() {
-        // Since 1.20.6, unstackable items can only stack up to ItemMeta#getMaxStackSize().
-        if (SET_MAX_STACK_SIZE == null) return;
-
+        // Unstackable items can only stack up to ItemMeta#getMaxStackSize().
         ItemMeta meta = item.getItemMeta();
         if (meta == null) return;
 
-        try {
-            SET_MAX_STACK_SIZE.invoke(meta, 64);
-            item.setItemMeta(meta);
-        } catch (Throwable ignored) {
-
-        }
+        meta.setMaxStackSize(64);
+        item.setItemMeta(meta);
     }
 
     public ItemBuilder setCustomModelData(int data) {
@@ -205,7 +186,7 @@ public final class ItemBuilder {
         ItemMeta meta = item.getItemMeta();
         if (meta == null) return this;
 
-        // This is necessary as of 1.20.6.
+        // Item flags only hide attributes if the meta has its modifiers set.
         Multimap<Attribute, AttributeModifier> modifiers = Objects.requireNonNullElseGet(meta.getAttributeModifiers(), HashMultimap::create);
         meta.setAttributeModifiers(modifiers);
 
@@ -226,15 +207,7 @@ public final class ItemBuilder {
     public ItemBuilder setBasePotionData(PotionType type) {
         if (!(item.getItemMeta() instanceof PotionMeta meta)) return this;
 
-        if (SET_BASE_POTION_TYPE != null) {
-            try {
-                SET_BASE_POTION_TYPE.invoke(meta, type);
-            } catch (Throwable throwable) {
-                throwable.printStackTrace();
-            }
-        } else {
-            meta.setBasePotionData(new org.bukkit.potion.PotionData(type));
-        }
+        meta.setBasePotionType(type);
 
         item.setItemMeta(meta);
         return this;

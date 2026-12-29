@@ -1,12 +1,12 @@
 package me.matsubara.roulette.model.stand.data;
 
 import lombok.Getter;
-import me.matsubara.roulette.model.stand.PacketStand;
 import me.matsubara.roulette.util.Reflection;
 import org.bukkit.inventory.EquipmentSlot;
-import org.jetbrains.annotations.Nullable;
 
 import java.lang.invoke.MethodHandle;
+import java.lang.invoke.MethodType;
+import java.util.Objects;
 
 @Getter
 public enum ItemSlot {
@@ -24,25 +24,19 @@ public enum ItemSlot {
     ItemSlot(EquipmentSlot slot, String path) {
         this.slot = slot;
         this.path = path;
-        this.nmsObject = initNMSObject();
+        this.nmsObject = toNMS(slot);
     }
 
-    private @Nullable Object initNMSObject() {
+    private static Object toNMS(EquipmentSlot slot) {
+        // CraftBukkit classes aren't obfuscated, so this works on every server.
         try {
-            char[] alphabet = "abcdefghijklmnopqrstuvwxyz".toCharArray();
-            MethodHandle field = Reflection.getField(
-                    PacketStand.ENUM_ITEM_SLOT,
-                    PacketStand.ENUM_ITEM_SLOT,
-                    String.valueOf(alphabet[ordinal()]),
-                    true,
-                    name());
+            Class<?> craftSlot = Reflection.getCraftClass(null, "CraftEquipmentSlot");
+            Class<?> nmsSlot = Reflection.getNMSClass("world.entity", "EquipmentSlot", "EnumItemSlot");
 
-            if (field != null) {
-                return field.invoke();
-            }
-        } catch (Throwable exception) {
-            exception.printStackTrace();
+            MethodHandle getNMS = Reflection.getMethod(craftSlot, "getNMS", MethodType.methodType(nmsSlot, EquipmentSlot.class), true, true);
+            return Objects.requireNonNull(getNMS).invoke(slot);
+        } catch (Throwable throwable) {
+            throw new IllegalStateException("Can't convert the equipment slot " + slot + "!", throwable);
         }
-        return null;
     }
 }

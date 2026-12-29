@@ -1,6 +1,5 @@
 package me.matsubara.roulette.manager;
 
-import com.cryptomorin.xseries.reflection.XReflection;
 import com.google.common.base.Preconditions;
 import lombok.Getter;
 import me.matsubara.roulette.RoulettePlugin;
@@ -13,7 +12,6 @@ import me.matsubara.roulette.model.Model;
 import me.matsubara.roulette.npc.NPC;
 import me.matsubara.roulette.util.ParrotUtils;
 import me.matsubara.roulette.util.PluginUtils;
-import me.matsubara.roulette.util.Reflection;
 import org.apache.commons.lang3.Validate;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -29,15 +27,14 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDismountEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.spigotmc.event.entity.EntityDismountEvent;
 
 import java.io.File;
 import java.io.IOException;
-import java.lang.invoke.MethodHandle;
 import java.util.*;
 
 @Getter
@@ -50,12 +47,6 @@ public final class GameManager extends BukkitRunnable implements Listener {
     private FileConfiguration configuration;
     private final Map<String, FileConfiguration> models = new HashMap<>();
 
-    private static final Class<?> INPUT = Reflection.getUnversionedClass("org.bukkit.Input");
-    private static final MethodHandle GET_CURRENT_INPUT = Reflection.getMethod(Player.class, "getCurrentInput", false);
-    private static final MethodHandle IS_SNEAK = INPUT != null ? Reflection.getMethod(INPUT, "isSneak", false) : null;
-
-    public static final boolean MODERN_APPROACH = XReflection.supports(21, 2);
-
     public GameManager(RoulettePlugin plugin) {
         this.plugin = plugin;
         this.plugin.getServer().getPluginManager().registerEvents(this, plugin);
@@ -63,14 +54,12 @@ public final class GameManager extends BukkitRunnable implements Listener {
 
     public void init() {
         load();
-        if (MODERN_APPROACH) {
-            runTaskTimer(plugin, 1L, 1L);
-        }
+        runTaskTimer(plugin, 1L, 1L);
     }
 
     @Override
     public void run() {
-        // Since 1.21.2 we have to use a runnable to handle key input.
+        // Key input is only received when it changes, so it has to be handled every tick.
         SteerVehicle steer = plugin.getSteerVehicle();
         for (Game game : games) {
             for (Player player : game.getPlayers()) {
@@ -79,8 +68,6 @@ public final class GameManager extends BukkitRunnable implements Listener {
         }
     }
 
-    // This is deprecated and removed in 1.20.6,
-    // but as we are compiling with 1.20.1, the class will be changed on runtime.
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onPlayerDismount(@NotNull EntityDismountEvent event) {
         if (!(event.getEntity() instanceof Player player)) return;
@@ -91,7 +78,8 @@ public final class GameManager extends BukkitRunnable implements Listener {
         Game playing = getGameByPlayer(player);
         if (playing == null || playing.getTransfers().remove(playerUUID)) return;
 
-        if (isSneaking(player)) {
+        // Pressing shift must not remove the player from the game, the confirmation GUI handles that.
+        if (player.getCurrentInput().isSneak()) {
             event.setCancelled(true);
             return;
         }
@@ -99,20 +87,6 @@ public final class GameManager extends BukkitRunnable implements Listener {
         // Remove player from game.
         plugin.getMessages().send(player, Messages.Message.LEAVE_PLAYER);
         playing.removeCompletely(player);
-    }
-
-    private boolean isSneaking(@NotNull Player player) {
-        boolean sneaking = player.isSneaking();
-
-        // Dummy fix for 1.21.2+ to prevent leaving the game.
-        if (GET_CURRENT_INPUT == null || IS_SNEAK == null) return sneaking;
-
-        try {
-            Object input = GET_CURRENT_INPUT.invoke(player);
-            return (boolean) IS_SNEAK.invoke(input);
-        } catch (Throwable ignored) {
-            return sneaking;
-        }
     }
 
     private void load() {

@@ -6,90 +6,90 @@ config-version: 1
 # NPC related messages.
 npc:
   # %croupier% - the croupier name.
-  croupier-prefix: "&b(Croupier) %croupier%: "
+  croupier-prefix: "&b(Krupier) %croupier%: "
   bets:
-    - "&ePlace your bets, ladies and gentlemen, please!"
-    - "&ePlace your bets, my friends."
-    - "&eLadies and gentlemen, place your bets."
-    - "&ePlace your bets and take your seats."
+    - "&ePanie i panowie, proszę obstawiać!"
+    - "&eObstawiajcie, moi drodzy."
+    - "&ePanie i panowie, proszę stawiać zakłady."
+    - "&eProszę zajmować miejsca i obstawiać."
   no-bets:
-    - "&eAnd the wheel goes round and round, no more bets, no more bets."
-    - "&eNo more bets, no more bets!"
-    - "&eAll right, that's it."
+    - "&eKoło się kręci, koniec obstawiania, koniec obstawiania."
+    - "&eKoniec obstawiania, koniec!"
+    - "&eDobrze, to by było na tyle."
   winner:
-    - "&eWe have a winner."
-    - "&eListen, we got a winner here."
-    - "&eWe've got a winner, ladies and gentlemen!"
+    - "&eMamy zwycięzcę."
+    - "&eUwaga, mamy tu zwycięzcę."
+    - "&ePanie i panowie, mamy zwycięzcę!"
   invite:
-    - "&e99% of gamblers quit before they hit it big. Are you in the 1%?"
-    - "&eDon’t just stand there-come play! Your next spin could be the one!"
-    - "&eThe only bet you lose is the one you don’t place! Take your shot!"
-    - "&eThe wheel is spinning, the stakes are high! Are you brave enough to try?"
-    - "&eBet big, win bigger! Step up and let the croupier show you the way to riches!"
+    - "&e99% graczy rezygnuje tuż przed wielką wygraną. Jesteś w tym 1%?"
+    - "&eNie stój tak - zagraj! Następne zakręcenie może być twoje!"
+    - "&ePrzegrywasz tylko ten zakład, którego nie postawisz! Spróbuj szczęścia!"
+    - "&eKoło się kręci, stawki są wysokie! Starczy ci odwagi?"
+    - "&eStawiaj dużo, wygrywaj więcej! Podejdź, a krupier wskaże ci drogę do fortuny!"
 
 session:
-  result-removed: "&6The result has been deleted!"
+  result-removed: "&6Wynik został usunięty!"
   # %money% - original bet money returned.
-  lost-recovered: "&6You have recovered &a%money% &6from a lost bet!"
-  bet-in-prison: "&6This bet won in prison so there is nothing to do."
+  lost-recovered: "&6Odzyskujesz &a%money% &6z przegranego zakładu!"
+  bet-in-prison: "&6Ten zakład wygrał z zasadą En Prison, więc nie ma nic do zrobienia."
   # %win-money% - previously won money that has been taken from the player.
   # %money% - original bet money returned.
-  bet-reverted: "&cA bet you had was cancelled. We have taken your winnings (&a%win-money%&c) and refunded your original money (&a%money%&c)."
-  transaction-completed: "&6Transaction completed successfully!"
+  bet-reverted: "&cJeden z twoich zakładów został anulowany. Zabraliśmy wygraną (&a%win-money%&c) i zwróciliśmy postawione pieniądze (&a%money%&c)."
+  transaction-completed: "&6Transakcja zakończona pomyślnie!"
   transaction-failed:
-    - "&cThis player spent part of the money won and the full amount cannot be removed!"
-    - "&cYou'll have to handle it manually. Once you're done, right click to delete this result!"
-  empty: "&cThere are no roulette sessions yet."
+    - "&cTen gracz wydał część wygranej i nie można odebrać pełnej kwoty!"
+    - "&cMusisz załatwić to ręcznie. Potem kliknij prawym, aby usunąć ten wynik!"
+  empty: "&cNie ma jeszcze żadnych sesji ruletki."
 
 # Command related messages.
 # %name% - the name of the game.
 command:
-  create: "&6The game &e%name% &6has been created!"
-  delete: "&6The game &e%name% &6has been deleted!"
-  exist: "&cThe game &7%name% &calready exists!"
-  invalid-name: "&cThe given name is not valid!"
-  invalid-type: "&cThe given roulette type is not valid!"
-  unknown: "&cThe &7%name% &cgame doesn't exist!"
-  sintax: "&cInvalid command! check the correct syntax with /roulette."
+  create: "&6Utworzono grę &e%name%&6!"
+  delete: "&6Usunięto grę &e%name%&6!"
+  exist: "&cGra &7%name% &cjuż istnieje!"
+  invalid-name: "&cPodana nazwa jest nieprawidłowa!"
+  invalid-type: "&cPodany typ ruletki jest nieprawidłowy!"
+  unknown: "&cGra &7%name% &cnie istnieje!"
+  sintax: "&cNieprawidłowa komenda! Sprawdź poprawną składnię przez /roulette."
   from-console: "&cThis command can't be executed from the console!"
-  not-permission: "&cYou don't have permission to execute this command!"
-  reloading: "&6The plugin is being reloaded in another thread, wait a few seconds..."
-  reload: "&6The configuration files have been reloaded!"
+  not-permission: "&cNie masz uprawnień do użycia tej komendy!"
+  reloading: "&6Plugin przeładowuje się w osobnym wątku, poczekaj kilka sekund..."
+  reload: "&6Przeładowano pliki konfiguracyjne!"
   force:
-    not-playing: "&cYou must be sitting in a game to use this command!"
-    not-spinning: "&cThis command can only be used when the wheel is spinning!"
-    unknown-slot: "&cThe specified slot could not be found."
-    slot-changed: "&6The winning slot has been set to &e%slot%&6!"
+    not-playing: "&cMusisz siedzieć przy stole, aby użyć tej komendy!"
+    not-spinning: "&cTej komendy można użyć tylko, gdy koło się kręci!"
+    unknown-slot: "&cNie znaleziono podanego pola."
+    slot-changed: "&6Ustawiono zwycięskie pole na &e%slot%&6!"
 
 # Game related messages.
 game:
-  no-economy-provider: "&cNo economy provider found! Contact an administrator."
+  no-economy-provider: "&cBrak dostawcy ekonomii! Skontaktuj się z administratorem."
   # %seconds% - the countdown time involved.
-  starting: "&6Starting the game in &e%seconds% &6seconds..."
-  no-more-slots: "&cYou have reached the betting limit!"
-  select-bet: "&6Please, select your bet."
-  bet-in-prison: "&cThis bet is in prison, you can't interact with it!"
+  starting: "&6Gra rozpocznie się za &e%seconds% &6s..."
+  no-more-slots: "&cOsiągnięto limit zakładów!"
+  select-bet: "&6Wybierz swój zakład."
+  bet-in-prison: "&cTen zakład jest w więzieniu, nie możesz go ruszyć!"
   # %bet% - the number of the bet.
-  bet-selected: "&6Bet &a#%bet% &6selected!"
-  bet-already-selected: "&cThis bet is already selected!"
-  at-least-one-bet-required: "&cYou need at least one bet to be able to play!"
+  bet-selected: "&6Wybrano zakład &a#%bet%&6!"
+  bet-already-selected: "&cTen zakład jest już wybrany!"
+  at-least-one-bet-required: "&cMusisz mieć co najmniej jeden zakład, aby grać!"
   # %bet% - the number of the bet.
-  bet-removed: "&6Bet &a#%bet% &6has been removed!"
-  you-are-done: "&6You're done, just wait for the other players."
+  bet-removed: "&6Usunięto zakład &a#%bet%&6!"
+  you-are-done: "&6Gotowe, teraz poczekaj na pozostałych graczy."
   # %player-name% - the name of the player.
-  player-done: "&6The player &e%player-name% &6is done!"
-  all-players-done: "&6All players have placed their bets! Accelerating the countdown..."
+  player-done: "&6Gracz &e%player-name% &6kończy obstawianie!"
+  all-players-done: "&6Wszyscy gracze obstawili! Przyspieszamy odliczanie..."
   # %extra% - the extra seconds added.
   # %player-name% - the name of the player.
-  extra-time-added: "&6Extra &a%extra%s &6were added so &e%player-name% &6can make a new bet!"
+  extra-time-added: "&6Dodatkowe &a%extra% s &6na nowy zakład gracza &e%player-name%&6!"
   # %seconds% - the countdown time involved.
-  spinning: "&6Spinning the roulette in &e%seconds% &6seconds..."
-  out-of-time: "&cYou haven't made your bet, you're out of the game."
+  spinning: "&6Koło ruletki ruszy za &e%seconds% &6s..."
+  out-of-time: "&cBrak zakładu - wypadasz z gry."
   your-bets:
     - "&7"
     - "&a▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀"
     - "&7"
-    - "&eYour bet(s): &7[hover to see more information]"
+    - "&eTwoje zakłady: &7[najedź, aby zobaczyć szczegóły]"
     - "&f➡ %bet%"
     - "&7"
     - "&a▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀"
@@ -103,20 +103,20 @@ game:
   # %multiplier% - the prize multiplier, depending on the slot.
   bet-hover:
     - "%bet%"
-    - "&eNumbers: &7%numbers%"
-    - "&ePrice: &a%money% ➡ %win-money%"
-    - "&eChance: &b%chance%"
-    - "&eMultiplier: &d&lx%multiplier%"
+    - "&eNumery: &7%numbers%"
+    - "&eStawka: &a%money% ➡ %win-money%"
+    - "&eSzansa: &b%chance%"
+    - "&eMnożnik: &d&lx%multiplier%"
   # %player-name% - the name of the player.
   # %playing% - number of players in the game.
   # %max% - the maximum number of players allowed.
-  join: "&e%player-name% &6has joined the game. (&e%playing%&6/&e%max%&6)"
+  join: "&e%player-name% &6dołącza do gry. (&e%playing%&6/&e%max%&6)"
   # %player-name% - the name of the player.
   # %playing% - number of players in the game.
   # %max% - the maximum number of players allowed.
-  leave: "&7%player-name% &chas left the game. (&7%playing%&c/&7%max%&c)"
+  leave: "&7%player-name% &copuszcza grę. (&7%playing%&c/&7%max%&c)"
   # %winner-slot% - the winning slot.
-  no-winner: "&cThe winner is... the casino! %winner-slot%"
+  no-winner: "&cWygrywa... kasyno! %winner-slot%"
   # %amount% - the number of winners in the game.
   # %winner% - the name of a winner (all winners will be listed one below the other).
   # %winner-slot% - the winning slot.
@@ -124,16 +124,16 @@ game:
     - "&7"
     - "&a▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀"
     - "&7"
-    - "&eWinners (%amount%): &7[hover to see more information]"
+    - "&eZwycięzcy (%amount%): &7[najedź, aby zobaczyć szczegóły]"
     - "&f➡ &a%winner%"
-    - "&7Winner slot: %winner-slot%"
+    - "&7Zwycięskie pole: %winner-slot%"
     - "&7"
     - "&a▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀"
     - "&7"
   # %money% - the total amount of money the player won.
   # %bets% - the number of winning bets.
   winner-hover:
-    - "&eThis player won a total of &a%money% &ein &7%bets% &ebets!"
+    - "&eŁączna wygrana: &a%money% &e(zakłady: &7%bets%&e)"
   # %bet% - one of the winning bets (all winning bets will be listed one below the other).
   # %total-money% - the total of all the money earned.
   # %lost-money% - the total of all the money lost.
@@ -141,10 +141,10 @@ game:
     - "&7"
     - "&a▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀"
     - "&7"
-    - "&eYour winning bet(s): &7[hover to see more information]"
+    - "&eTwoje wygrane zakłady: &7[najedź, aby zobaczyć szczegóły]"
     - "&f➡ %bet%"
-    - "&7Gains: &a%total-money%"
-    - "&7Losses: &c%lost-money%"
+    - "&7Zyski: &a%total-money%"
+    - "&7Straty: &c%lost-money%"
     - "&7"
     - "&a▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀"
     - "&7"
@@ -158,51 +158,51 @@ game:
   # %rule% - the rule by which the player won (if there was one).
   winning-bet-hover:
     - "%bet%"
-    - "&eMoney: &a%money% ➡ %win-money%"
-    - "&eMultiplier: &d&lx%multiplier%"
-    - "&eRule: &6%rule%"
-  no-winning-bets: "&cNothing :("
-  restart: "&6Restarting game, please wait..."
+    - "&eKwota: &a%money% ➡ %win-money%"
+    - "&eMnożnik: &d&lx%multiplier%"
+    - "&eZasada: &6%rule%"
+  no-winning-bets: "&cNic :("
+  restart: "&6Restartowanie gry, poczekaj..."
   prison-reminder:
-    - "&aYour bet is in prison as the number 0 is the winner."
-    - "&aStay at the table and win the next game to get your money back."
-    - "&a(If you leave the game you won't get your money back)"
-  leave-player: "&cYou've left the game!"
+    - "&aTwój zakład trafia do więzienia, bo wypadło 0."
+    - "&aZostań przy stole i wygraj następną rundę, aby odzyskać pieniądze."
+    - "&a(Jeśli opuścisz grę, nie odzyskasz pieniędzy)"
+  leave-player: "&cOpuszczasz grę!"
 
 # Other messages.
 other:
-  already-ingame: "&c¡You're already in game!"
-  already-playing: "&cYou are already in another game!"
-  inside-vehicle: "&cYou can't join this game while you're inside a vehicle!"
-  already-started: "&cThe game is already started."
-  seat-taken: "&cThis seat is already taken!"
-  game-stopped: "&cThe game you were playing was stopped or deleted!"
+  already-ingame: "&cJuż jesteś w grze!"
+  already-playing: "&cGrasz już przy innym stole!"
+  inside-vehicle: "&cNie możesz dołączyć do gry, siedząc w pojeździe!"
+  already-started: "&cGra już się rozpoczęła."
+  seat-taken: "&cTo miejsce jest już zajęte!"
+  game-stopped: "&cTwoja gra została zatrzymana lub usunięta!"
   # %money% - the money involved.
-  min-required: "&cSorry, but you need at least &a%money% &cto play."
+  min-required: "&cAby zagrać, potrzebujesz co najmniej &a%money%&c."
   # %money% - the money involved.
   # %money-left% - they money left in your account.
-  selected-amount: "&c%money% &6will be taken from your account (&a%money-left% &6left)."
-  control: "&bUse the &7WASD (or sprint) &bkeys to move your bet. &7Space &bto manage all your bets."
-  account: "&6The account has been changed!"
-  no-account: "&cThe game account has been deleted!"
-  account-already-deleted: "&cThe account is already deleted!"
-  unknown-account: "&cThe player couldn't be found!"
+  selected-amount: "&6Z konta zostanie pobrane &c%money% &6(zostanie &a%money-left%&6)."
+  control: "&bPrzesuwaj zakład klawiszami &7WASD (lub sprintem)&b. &7Spacja &botwiera menu zakładów."
+  account: "&6Zmieniono konto!"
+  no-account: "&cUsunięto konto gry!"
+  account-already-deleted: "&cKonto jest już usunięte!"
+  unknown-account: "&cNie znaleziono gracza!"
   # %name% - the name of the game.
   # %money% - the money involved.
-  received: "&6You've received &a%money% &6from the game &7%name%&6."
-  vanish: "&cYou can't join the game in vanish mode."
-  full: "&cThis game is full!"
-  restarting: "&cThe game is being restarted!"
-  only-american: "&cThis rule can only be applied in american roulette!"
-  prison-error: "&cTo apply this rule, the minimum amount of players must be 1."
-  can-not-hit: "&cYou can't hit players on a game!"
-  account-name: "&6Type the name of the account, or 'cancel' to exit."
-  npc-name: "&6Type the new name of the NPC, or 'cancel' to exit."
-  npc-texture: "&6Type the URL from minesk.in, or 'cancel' to exit."
-  request-cancelled: "&cThe request has been cancelled!"
-  request-invalid: "&cThe given input is invalid!"
-  npc-renamed: "&6The name of the NPC has been changed!"
-  npc-already-renamed: "&cThe name of the NPC has already been changed!"
-  npc-texturized: "&6The texture of the NPC has been changed!"
-  npc-already-texturized: "&cThe texture of the NPC has already been changed!"
-  at-least-one-chip-required: "&cYou need at least one chip to be able to play, you can't disable them all!"
+  received: "&6Otrzymujesz &a%money% &6z gry &7%name%&6."
+  vanish: "&cNie możesz dołączyć do gry w trybie vanish."
+  full: "&cTa gra jest pełna!"
+  restarting: "&cGra się restartuje!"
+  only-american: "&cTej zasady można użyć tylko w ruletce amerykańskiej!"
+  prison-error: "&cAby użyć tej zasady, minimalna liczba graczy musi wynosić 1."
+  can-not-hit: "&cNie możesz bić graczy w trakcie gry!"
+  account-name: "&6Wpisz nazwę konta lub 'anuluj', aby wyjść."
+  npc-name: "&6Wpisz nową nazwę NPC lub 'anuluj', aby wyjść."
+  npc-texture: "&6Wklej adres URL z minesk.in lub wpisz 'anuluj', aby wyjść."
+  request-cancelled: "&cAnulowano!"
+  request-invalid: "&cPodana wartość jest nieprawidłowa!"
+  npc-renamed: "&6Zmieniono nazwę NPC!"
+  npc-already-renamed: "&cNazwa NPC została już zmieniona!"
+  npc-texturized: "&6Zmieniono skin NPC!"
+  npc-already-texturized: "&cSkin NPC został już zmieniony!"
+  at-least-one-chip-required: "&cDo gry potrzebny jest co najmniej jeden żeton, nie można wyłączyć wszystkich!"

@@ -1,12 +1,10 @@
 package me.matsubara.roulette.game;
 
 import com.cryptomorin.xseries.XSound;
-import com.cryptomorin.xseries.reflection.XReflection;
 import com.github.retrooper.packetevents.protocol.entity.pose.EntityPose;
 import com.github.retrooper.packetevents.protocol.player.EquipmentSlot;
 import com.github.retrooper.packetevents.protocol.player.TextureProperty;
 import com.github.retrooper.packetevents.protocol.player.UserProfile;
-import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEntityAnimation;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Multimap;
 import com.google.common.collect.MultimapBuilder;
@@ -341,7 +339,7 @@ public final class Game {
     }
 
     private void addTableNumbers() {
-        if (!experimental || !XReflection.supports(19, 4)) return;
+        if (!experimental) return;
 
         for (Slot slot : Slot.values(this)) {
             if (!slot.isSingle()) continue;
@@ -415,9 +413,8 @@ public final class Game {
         World world = getLocation().getWorld();
         if (world == null) return null;
 
-        // Fix visual issue since 1.20.2.
-        Location standLocation = temp.getLocation().clone();
-        if (XReflection.supports(20, 2)) standLocation.subtract(0.0d, 0.3d, 0.0d);
+        // Fix visual issue with the sitting height.
+        Location standLocation = temp.getLocation().clone().subtract(0.0d, 0.3d, 0.0d);
 
         return world.spawn(standLocation, ArmorStand.class, bukkit -> {
             StandSettings settings = temp.getSettings();
@@ -435,7 +432,7 @@ public final class Game {
             bukkit.setSilent(true);
 
             // Hide hearts.
-            AttributeInstance attribute = bukkit.getAttribute(Attribute.GENERIC_MAX_HEALTH);
+            AttributeInstance attribute = bukkit.getAttribute(Attribute.MAX_HEALTH);
             if (attribute != null) attribute.setBaseValue(1);
 
             lockSlots(bukkit);
@@ -521,7 +518,7 @@ public final class Game {
 
         npc.teleport().queueTeleport(location, true).send();
         npc.rotation().queueBodyRotation(location.getYaw(), location.getPitch()).send();
-        npc.animation().queue(WrapperPlayServerEntityAnimation.EntityAnimationType.SWING_MAIN_ARM).send();
+        npc.animation().queueSwing().send();
     }
 
     public void playSound(XSound.Record record) {

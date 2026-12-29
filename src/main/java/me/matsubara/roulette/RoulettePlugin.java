@@ -1,6 +1,5 @@
 package me.matsubara.roulette;
 
-import com.cryptomorin.xseries.reflection.XReflection;
 import com.github.retrooper.packetevents.PacketEvents;
 import com.github.retrooper.packetevents.event.EventManager;
 import com.google.common.base.Strings;
@@ -140,13 +139,6 @@ public final class RoulettePlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         PluginManager pluginManager = getServer().getPluginManager();
-
-        // Disable the plugin if the server version is older than 1.17.
-        if (XReflection.MINOR_NUMBER < 17) {
-            getLogger().info("This plugin only works from 1.17 and up, disabling...");
-            pluginManager.disablePlugin(this);
-            return;
-        }
 
         // Disable plugin if dependencies aren't installed.
         if (!hasDependencies(DEPENDENCIES)) {

@@ -1,7 +1,7 @@
 package me.matsubara.roulette.util.config;
 
-import com.tchristofferson.configupdater.ConfigUpdater;
 import org.apache.commons.io.FileUtils;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -12,6 +12,9 @@ import org.yaml.snakeyaml.error.MarkedYAMLException;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -45,16 +48,50 @@ public class ConfigFileUtils {
         }
 
         try {
-            ConfigUpdater.update(
-                    plugin,
-                    fileName,
-                    file,
-                    ignoreSection.apply(config));
-        } catch (IOException exception) {
+            addMissingKeys(plugin, fileName, file, ignoreSection.apply(config));
+        } catch (IOException | InvalidConfigurationException exception) {
             exception.printStackTrace();
         }
 
         reloadAfterUpdating.accept(file);
+    }
+
+    /**
+     * Brings a file up to date with the one inside the jar: new options are added and unused ones are removed,
+     * while the values of the user (and the comments of the jar) are kept.
+     *
+     * @param ownedSections sections whose entries are decided by the user, so the default entries aren't added back.
+     */
+    private static void addMissingKeys(@NotNull JavaPlugin plugin,
+                                       String fileName,
+                                       File file,
+                                       @NotNull List<String> ownedSections) throws IOException, InvalidConfigurationException {
+        YamlConfiguration updated = new YamlConfiguration();
+        try (InputStream resource = plugin.getResource(fileName)) {
+            if (resource == null) return;
+            try (Reader reader = new InputStreamReader(resource, StandardCharsets.UTF_8)) {
+                updated.load(reader);
+            }
+        }
+
+        YamlConfiguration current = new YamlConfiguration();
+        current.load(file);
+
+        for (String path : ownedSections) {
+            ConfigurationSection section = updated.getConfigurationSection(path);
+            if (section == null || !current.isConfigurationSection(path)) continue;
+            section.getKeys(false).forEach(key -> section.set(key, null));
+        }
+
+        for (String key : current.getKeys(true)) {
+            if (current.isConfigurationSection(key)) continue;
+
+            boolean owned = ownedSections.stream().anyMatch(path -> key.startsWith(path + "."));
+            if (owned || updated.contains(key)) updated.set(key, current.get(key));
+        }
+
+        // Don't touch the file (and its format) if there's nothing to add or remove.
+        if (!updated.getKeys(true).equals(current.getKeys(true))) updated.save(file);
     }
 
     private static void handleConfigChanges(JavaPlugin plugin,

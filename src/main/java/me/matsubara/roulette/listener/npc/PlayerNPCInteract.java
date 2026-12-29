@@ -3,10 +3,11 @@ package me.matsubara.roulette.listener.npc;
 import com.github.retrooper.packetevents.event.PacketListenerPriority;
 import com.github.retrooper.packetevents.event.SimplePacketListenerAbstract;
 import com.github.retrooper.packetevents.event.simple.PacketPlayReceiveEvent;
+import com.github.retrooper.packetevents.manager.server.ServerVersion;
 import com.github.retrooper.packetevents.protocol.packettype.PacketType;
 import com.github.retrooper.packetevents.protocol.player.InteractionHand;
+import com.github.retrooper.packetevents.wrapper.play.client.WrapperPlayClientAttack;
 import com.github.retrooper.packetevents.wrapper.play.client.WrapperPlayClientInteractEntity;
-import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEntityAnimation;
 import me.matsubara.roulette.RoulettePlugin;
 import me.matsubara.roulette.game.Game;
 import me.matsubara.roulette.gui.GameGUI;
@@ -25,8 +26,16 @@ public final class PlayerNPCInteract extends SimplePacketListenerAbstract {
 
     @Override
     public void onPacketPlayReceive(@NotNull PacketPlayReceiveEvent event) {
-        if (event.getPacketType() != PacketType.Play.Client.INTERACT_ENTITY) return;
         if (!(event.getPlayer() instanceof Player player)) return;
+
+        // Since 26.1, attacks have their own packet.
+        if (event.getPacketType() == PacketType.Play.Client.ATTACK) {
+            int attacked = new WrapperPlayClientAttack(event).getEntityId();
+            plugin.getNpcPool().getNPC(attacked).ifPresent(npc -> imitateHit(npc, player));
+            return;
+        }
+
+        if (event.getPacketType() != PacketType.Play.Client.INTERACT_ENTITY) return;
 
         WrapperPlayClientInteractEntity wrapper = new WrapperPlayClientInteractEntity(event);
 
@@ -40,14 +49,12 @@ public final class PlayerNPCInteract extends SimplePacketListenerAbstract {
 
         // We only want to open the game editor IF the player right-clicks the NPC.
         WrapperPlayClientInteractEntity.InteractAction action = wrapper.getAction();
-        if (action != WrapperPlayClientInteractEntity.InteractAction.INTERACT) {
-            // Imitate player hit.
-            if (npc.isInsideFOV(player)
-                    && action == WrapperPlayClientInteractEntity.InteractAction.ATTACK) {
-                npc.animation()
-                        .queue(WrapperPlayServerEntityAnimation.EntityAnimationType.SWING_MAIN_ARM)
-                        .send(player);
-            }
+        // Since 26.1, every right-click is received as INTERACT_AT.
+        WrapperPlayClientInteractEntity.InteractAction rightClick = event.getServerVersion().isNewerThanOrEquals(ServerVersion.V_26_1) ?
+                WrapperPlayClientInteractEntity.InteractAction.INTERACT_AT :
+                WrapperPlayClientInteractEntity.InteractAction.INTERACT;
+        if (action != rightClick) {
+            if (action == WrapperPlayClientInteractEntity.InteractAction.ATTACK) imitateHit(npc, player);
             return;
         }
 
@@ -62,6 +69,10 @@ public final class PlayerNPCInteract extends SimplePacketListenerAbstract {
         if (!(player.getOpenInventory().getTopInventory().getHolder() instanceof GameGUI)) {
             plugin.getServer().getScheduler().runTask(plugin, () -> new GameGUI(game, player));
         }
+    }
+
+    private void imitateHit(@NotNull NPC npc, Player player) {
+        if (npc.isInsideFOV(player)) npc.animation().queueSwing().send(player);
     }
 
     private boolean canEdit(Game game, @NotNull Player player) {

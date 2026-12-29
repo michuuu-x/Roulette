@@ -1,8 +1,6 @@
 package me.matsubara.roulette.util;
 
 import com.google.gson.JsonParser;
-import com.mojang.authlib.GameProfile;
-import com.mojang.authlib.properties.Property;
 import lombok.Getter;
 import me.matsubara.roulette.RoulettePlugin;
 import me.matsubara.roulette.file.Config;
@@ -29,7 +27,6 @@ import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.lang.invoke.MethodHandle;
 import java.lang.reflect.Field;
 import java.net.URL;
 import java.nio.ByteBuffer;
@@ -74,11 +71,6 @@ public final class PluginUtils {
     public static final Color[] COLORS;
     private static final Map<String, org.bukkit.Color> COLORS_BY_NAME = new HashMap<>();
     private static final boolean USE_RADIAL = true;
-
-    private static final Class<?> CRAFT_META_SKULL = Reflection.getCraftClass("inventory", "CraftMetaSkull");
-
-    private static final MethodHandle SET_PROFILE = Reflection.getMethod(CRAFT_META_SKULL, "setProfile", false, GameProfile.class);
-    private static final MethodHandle SET_OWNER_PROFILE = SET_PROFILE != null ? null : Reflection.getMethod(SkullMeta.class, "setOwnerProfile", false, PlayerProfile.class);
 
     static {
         for (Field field : org.bukkit.Color.class.getDeclaredFields()) {
@@ -148,26 +140,14 @@ public final class PluginUtils {
 
     public static void applySkin(SkullMeta meta, UUID uuid, String texture, boolean isUrl) {
         try {
-            // If the serialized profile field isn't set, ItemStack#isSimilar() and ItemStack#equals() throw an error.
-            if (SET_PROFILE != null) {
-                GameProfile profile = new GameProfile(uuid, "");
+            PlayerProfile profile = Bukkit.createPlayerProfile(uuid, "");
 
-                String value = isUrl ? new String(Base64.getEncoder().encode(String
-                        .format("{textures:{SKIN:{url:\"%s\"}}}", "http://textures.minecraft.net/texture/" + texture)
-                        .getBytes())) : texture;
+            PlayerTextures textures = profile.getTextures();
+            String url = isUrl ? "http://textures.minecraft.net/texture/" + texture : getURLFromTexture(texture);
+            textures.setSkin(new URL(url));
 
-                profile.getProperties().put("textures", new Property("textures", value));
-                SET_PROFILE.invoke(meta, profile);
-            } else if (SET_OWNER_PROFILE != null) {
-                PlayerProfile profile = Bukkit.createPlayerProfile(uuid, "");
-
-                PlayerTextures textures = profile.getTextures();
-                String url = isUrl ? "http://textures.minecraft.net/texture/" + texture : getURLFromTexture(texture);
-                textures.setSkin(new URL(url));
-
-                profile.setTextures(textures);
-                SET_OWNER_PROFILE.invoke(meta, profile);
-            }
+            profile.setTextures(textures);
+            meta.setOwnerProfile(profile);
         } catch (Throwable throwable) {
             throwable.printStackTrace();
         }
